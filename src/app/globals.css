@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #14201c;
+  --color-muted: #5b6662;
+  /* Brand palette taken from the Nook logo: deep teal wordmark + gold Arabic mark. */
+  --color-brand: #0b4b41;
+  --color-brand-dark: #083a32;
+  --color-night: #062620;
+  --color-lavender: #e3f0eb;
+  --color-cream: #faf6ee;
+  --color-gold: #d68f35;
+  --color-gold-light: #efbf80;
+  --color-good: #00b67a;
+  --font-sans: var(--font-outfit), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-arabic: var(--font-arabic-src), "Noto Naskh Arabic", "Segoe UI", Tahoma, serif;
+
+  --animate-marquee: marquee 60s linear infinite;
+  --animate-marquee-reverse: marquee 70s linear infinite reverse;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.5s ease-out both;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+/* Invisible scrollbars everywhere — every area still scrolls by wheel, touch and keyboard. */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Map price pins (Leaflet divIcons). */
+.nook-pin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  white-space: nowrap;
+  border-radius: 9999px;
+  background: #fff;
+  color: var(--color-ink);
+  font: 600 12px/1 var(--font-sans);
+  padding: 6px 9px;
+  box-shadow: 0 2px 8px rgba(6, 38, 32, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s, color 0.15s;
+}
+.nook-pin:hover,
+.nook-pin.is-active {
+  background: var(--color-brand);
+  color: #fff;
+  transform: translate(-50%, -100%) scale(1.12);
+}
+.nook-dot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--color-brand);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 6px rgba(11, 75, 65, 0.25);
+}
+.leaflet-container {
+  font-family: var(--font-sans);
+}
+
+/* Used inline by the feature-tab progress bar. */
+@keyframes grow {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+body {
+  @apply bg-white text-[15px] text-ink antialiased;
+  overflow-x: clip;
+  max-width: 100vw;
+}
+
+img,
+video,
+svg,
+iframe {
+  max-width: 100%;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.4;
+  cursor: pointer;
+}
